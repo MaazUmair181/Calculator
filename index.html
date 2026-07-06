@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Calculator</title>
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f2f2f2;
+    font-family: Arial, sans-serif;
+  }
+  .calc {
+    width: 280px;
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    padding: 16px;
+  }
+  #display {
+    width: 100%;
+    height: 60px;
+    border: none;
+    background: #f7f7f7;
+    border-radius: 10px;
+    text-align: right;
+    font-size: 28px;
+    padding: 0 12px;
+    margin-bottom: 12px;
+    box-sizing: border-box;
+  }
+  .row {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  button {
+    flex: 1;
+    padding: 18px 0;
+    font-size: 18px;
+    border: none;
+    border-radius: 10px;
+    background: #eee;
+    cursor: pointer;
+  }
+  button:hover { background: #ddd; }
+  .op { background: #ff9500; color: #fff; }
+  .op:hover { background: #e08600; }
+  .equals { background: #4caf50; color: #fff; }
+  .equals:hover { background: #429946; }
+  .clear { background: #e74c3c; color: #fff; }
+  .clear:hover { background: #cf4232; }
+</style>
+</head>
+<body>
+
+<div class="calc">
+  <input id="display" value="0" readonly>
+
+  <div class="row">
+    <button class="clear" onclick="clearDisplay()">C</button>
+    <button onclick="appendVal('(')">(</button>
+    <button onclick="appendVal(')')">)</button>
+    <button class="op" onclick="appendVal('/')">÷</button>
+  </div>
+  <div class="row">
+    <button onclick="appendVal('7')">7</button>
+    <button onclick="appendVal('8')">8</button>
+    <button onclick="appendVal('9')">9</button>
+    <button class="op" onclick="appendVal('*')">×</button>
+  </div>
+  <div class="row">
+    <button onclick="appendVal('4')">4</button>
+    <button onclick="appendVal('5')">5</button>
+    <button onclick="appendVal('6')">6</button>
+    <button class="op" onclick="appendVal('-')">−</button>
+  </div>
+  <div class="row">
+    <button onclick="appendVal('1')">1</button>
+    <button onclick="appendVal('2')">2</button>
+    <button onclick="appendVal('3')">3</button>
+    <button class="op" onclick="appendVal('+')">+</button>
+  </div>
+  <div class="row">
+    <button onclick="appendVal('0')">0</button>
+    <button onclick="appendVal('.')">.</button>
+    <button class="equals" onclick="calculate()" style="flex:2">=</button>
+  </div>
+</div>
+
+<script>
+  const display = document.getElementById('display');
+
+  function appendVal(val) {
+    if (display.value === '0') display.value = '';
+    display.value += val;
+  }
+
+  function clearDisplay() {
+    display.value = '0';
+  }
+
+  function calculate() {
+    try {
+      display.value = eval(display.value).toString();
+    } catch {
+      display.value = 'Error';
+    }
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if ('0123456789+-*/.()'.includes(e.key)) appendVal(e.key);
+    else if (e.key === 'Enter') calculate();
+    else if (e.key === 'Backspace') display.value = display.value.slice(0, -1) || '0';
+    else if (e.key === 'Escape') clearDisplay();
+  });
+</script>
+
+</body>
+</html>
